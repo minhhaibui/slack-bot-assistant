@@ -1,0 +1,57 @@
+{
+  "owner": {
+    // Lấy Slack member ID từ hồ sơ chủ workspace hoặc Slack API users.info.
+    "slackUserId": "U_OWNER_ID",
+    // Tên hiển thị của chủ để bot dùng trong báo cáo.
+    "name": "Tên chủ workspace",
+    // Chức danh hiển thị của chủ.
+    "title": "Chức danh",
+    // Đại từ bot dùng khi gọi chủ, ví dụ "anh" hoặc "chị".
+    "addressAs": "anh",
+    // Đại từ bot tự xưng với chủ, ví dụ "em".
+    "selfAs": "em",
+    // Đại từ chủ dùng khi bot soạn tin gửi nhân viên thay chủ.
+    "teamAddressAs": "em",
+  },
+  "bot": {
+    // Lấy Slack member ID của bot từ Slack App hoặc API auth.test.
+    "slackUserId": "U_BOT_ID",
+    // Tên ngắn hiển thị của bot.
+    "name": "bot",
+  },
+  "channels": {
+    // Lấy channel ID từ URL Slack của kênh nhận digest/báo cáo.
+    "digest": "C_DIGEST_CHANNEL_ID",
+    // Lấy DM channel ID của cuộc trò chuyện chủ ↔ bot; chỉ dùng để nhận.
+    "ownerDm": "D_OWNER_BOT_DM_ID",
+  },
+  "workspace": {
+    // Domain workspace trong URL Slack, ví dụ company.slack.com.
+    "domain": "your-workspace.slack.com",
+  },
+  "paths": {
+    // Thư mục chứa tasks.json, mentions.json và assignments.json; relative theo thư mục tool.
+    "dataDir": "data",
+    // File JSON fallback chứa block secrets; để rỗng nếu chỉ dùng env/.env.
+    "keysFile": "",
+    // Tên key/block trong keysFile chứa token Slack; đây không phải đường dẫn.
+    "keysBlock": "slack_elon_bot",
+    // CWD khi gọi Claude CLI; relative theo thư mục tool.
+    "workDir": ".",
+    // Binary Claude; mặc định dò theo PATH, hoặc dùng path tuyệt đối nếu cần.
+    "claudeBin": "claude",
+    // File log của daemon; dùng path tuyệt đối nếu cần ghi ngoài thư mục tool.
+    "logFile": "logs/daemon.log",
+  },
+  "schedule": {
+    // Múi giờ dùng để tính giờ hành chính và lịch nhắc.
+    "tz": "Asia/Ho_Chi_Minh",
+    // Các ngày làm việc, theo Date.getDay(): Chủ nhật=0, Thứ hai=1 ... Thứ bảy=6.
+    "businessDays": [1, 2, 3, 4, 5],
+    // Giờ bắt đầu và kết thúc giờ hành chính (HH:MM, 24 giờ).
+    "businessStart": "08:30",
+    "businessEnd": "17:30",
+    // Số giờ sau khi giao việc thì bot bắt đầu nhắc.
+    "nudgeAfterHours": 24,
+  },
+}

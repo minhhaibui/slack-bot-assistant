@@ -1,0 +1,16 @@
+{
+  // Kênh nhận signal đã qua rule engine.
+  "channel": "C0BQRF8EPLY",
+  "quietHours": { "from": "22:00", "to": "07:00", "tz": "Asia/Ho_Chi_Minh" },
+  "budgets": {
+    "nexus": 250000,
+    "grafana": 50000,
+    "slack": 100000,
+    "crisp": 50000,
+    "shopify-rank": 50000,
+    "gitlab": 50000,
+    "meta": 10000,
+  },
+  "tierCost": { "notify": 0, "summarize": 5000, "act": 60000 },
+  "overrides": {},
+}
